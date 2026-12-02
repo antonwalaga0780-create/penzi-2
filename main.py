@@ -1,3 +1,5 @@
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, Depends
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -8,6 +10,12 @@ from routes import router
 
 app = FastAPI()
 app.include_router(router)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+@app.get("/app")
+def frontend():
+    return FileResponse("static/index.html")
 
 
 @app.get("/")
